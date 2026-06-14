@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    Javacript is a high level interpreted programming language used to make web pages 
+    interactive.
+
+    scopes:
+    1.web developmemt
+    2.AI/ML
+    3.Game design
+    4. Backend (node,express)
+    5.Mobile development (react native)
+
+    <h2>Syntax and statement <h/2>
+    syntax are set of rules on how JS programs are comducted.
+1.Fixed Values - Number and strings
+2. Vriable values - var,let,const 
+
+<h3> Fixed values </h3>
+<p>Numbers</p>
+<p id="demo"></p>
+<p id="stringDemo"></p>
+
+<h3> Variables</h3>
+Variables are used to store data values.
+Variable type : var,let,const
+
+<h2>Reassigned and constant</h2>
+let : is for values you expect to change overtime (like a game score, a counter and a user status)
+const : stands for constant. is for values that you do not expect to change overtime (like a pi value, a birth date)
+
+<h2>DATA TYPES IN JAVASCRIPT</h2>
+1. Primitive data types : number, string, boolean, null, undefined, symbol
+2. Objects (Reference data types) 
+
+<h2> Promises in JS</h2>
+Promises in js is an object that represents the eventual completion (or failure) of an asymchronous 
+operation and its resulting values.
+It's like a 'promise' that something will happen and you can decide what to do when it does , or 
+it fails. It helps to handle asynchronous task , like fetching from an api, reading a file, or waiting for 
+a timer.
+Promises have 3 states:
+1. Pending : The task is still running
+2. Fulfilled (Resolved) : The task is completed successfully.
+3. Rejected : The task has failed.
+<script>
+    //number
+    document.getElementById('demo').innerHTML=6.67
+
+    //string
+    document.getElementById('stringDemo').innerHTML="Ayush Shrestha"
+
+    //funct scope and vlock scope example
+    if (true){
+    var functionscoped=" I can escape"
+    let blockscoped=" I am trapped im these braces"
+}
+console.log(functionscoped)
+// console.log(blockscoped)
+
+let score=100
+score=200
+score=500
+console.log(score)
+
+const myscore=600
+//myscore=1000 (produces error)
+console.log(myscore)
+
+//operators
+let a=10
+let b=10
+console.log(a+b)
+console.log(a-b)
+console.log(a*b)
+console.log(a/b)
+console.log(a%b) //modulus (remainder)
+console.log(a**b) //exponential
+
+ // EQUALS AND OR
+ console.log("--------") 
+    console.log(a==b) //equals ==
+    console.log(a===b) //strict equals ===
+    console.log(a!=b) //not equals !=
+    console.log(a!==b) //strict not equals !==
+    console.log(a<b)
+    console.log(a>b)
+    
+    //Primitive data type examples
+    let name = "Prekshya" //string
+    let age = 18
+    let isStudent = false //boolean
+    let mysymbolnumber; //undefined
+    let emptyValue = null; //null
+    console.log(name, age, isStudent, mysymbolnumber, emptyValue)
+
+    //OBJECTS
+    //Objects are collection of key value pairs. In real life objects are things like house cars people, animals or any other subjects
+
+    let superhero={
+        name: "Spiderman",
+        superpower: ["Web-slinging", "wall climbing", "spider-sense"],
+        age:24,
+        punchline: "With great power comes great responsibility"
+    }
+
+    console.log(superhero.name)
+    console.log(superhero.superpower[0])
+    console.log(superhero.age)
+    console.log(superhero.punchline)
+
+    //FUNCTION
+    // A function is a reusable block of code
+
+    // function functionName(parameter1, parameter2){
+    // block of code
+    // }
+
+    function greet(name, age){
+        console.log ( "Good morning "+ name + " ma'am.  Your age is " + age )
+    }
+    greet("Prekshya", 18)
+    greet("Prekshya",18)
+
+    //arrow function
+    //const functionName = (parameter1, parameter2) => {
+    // block of code
+    // }
+    const greetings=(name)=>{
+       // console.log("my name is " + name)
+       console.log(`My name is ${name}, my age is ${age}`) 
+    }
+    greetings("Prekshya")
+
+    //task 1: Make an arrow function which takes your age and verify if you are above the age of 20.
+
+        const checkage=(age)=>{
+        if (age>=20){
+            console.log("you are above the age of 20")
+        }
+        else {
+            console.log("you are not above the age of 20")
+        }   
+    }
+
+  // PROMISE EXAMPLE
+function cookfood(){
+    return new Promise((resolve, reject)=>{
+        setTimeout(() => {
+            let success=true
+            if(success){
+               console.log("Cooked Food")
+               resolve("Food is ready") 
+            }
+            else{
+                reject("Failed to cook food")
+            }
+        }, 1000);
+ })
+}
+
+function eatFood(){
+    return new Promise((resolve, reject)=>{
+        setTimeout(()=> { 
+            let success=true
+            if(success) {
+                console.log("Ate food YUMMMM")
+                resolve("Food is eaten")
+            }
+            else{
+                reject("Food was not tasty so didn't eat food")
+        }
+     }, 2000);
+    })
+}
+
+function washDish(){
+    return new Promise((resolve, reject)=>{
+        setTimeout(()=> { 
+            let success=true
+            if(success) {
+                console.log("Wash dishes")
+                resolve("Dishes are clean")
+            }
+            else{
+                reject("NAHH didn't wash dishes")
+        }
+     }, 3000);
+    })
+}
+
+// .then, .catch, .finally
+//promise chaining\
+cookfood().then(
+    result=>{
+        console.log(result)
+        return eatFood()
+    })
+    .then(
+        result=>{
+            console.log(result)
+            return washDish()
+        }
+    )
+    .then(
+        result=>{
+            console.log(result)
+            console.log("All tasks are completed")
+        }
+    )
+    //async and await
+    /*
+    In js async and await are feautures that make working with asynchronous code like promises easier and more readable.
+    They are essentially a cleaner, more synchronous looking way to handle operations that take time such as fetching
+    data, reading files, or waiting for timers.
+    */
+  
+    async function dailyRoutines(){
+        try{
+            let food =await cookfood()
+            console.log(food)
+
+            let eat = await eatFood()
+            console.log(eat)
+
+            let wash = await washDish()
+            console.log(wash)
+            console.log("ASYNC AND AWAIT TASK ARE COMPLETED")
+        }catch (error){
+         console.log(error)
+        }
+
+        }
+    dailyRoutines()
+
+    const getData=async(url)=>{ 
+        const response=await fetch(url)
+        const result=await response.json()
+        console.log(result)
+    }
+    getData('https://jsonplaceholder.typicode.com/todos')
+    
+
+
+</script>
+</body>
+Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
+</html>
